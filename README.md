@@ -27,16 +27,9 @@ Simply describe what you are making in natural language or invoke one of the com
 - *"Build a Remotion/FFmpeg workflow to reframe this 16:9 demo into 9:16 with safe zones."*
 - *"Write a cinematic video prompt for Veo showing a slow push-in over a creator desk."*
 
-## Included Local Scripts
-
-This plugin includes two optional, dependency-free Python 3 standard-library scripts for environments with terminal access (Claude Code and local Cowork sessions):
-
-1. `skills/vertical-scriptwriter/scripts/estimate_pacing.py`: Reads a script from a local file or standard input, strips bracketed/parenthetical stage directions, counts spoken words, and estimates spoken duration across natural, dynamic, and fast-cut cadences.
-2. `skills/procedural-video-director/scripts/ffmpeg_toolkit.py`: Optional helper that checks whether `ffmpeg` and `ffprobe` are already installed on your machine and runs local media operations (`probe`, `extract-scenes`, `trim-silence`, `reframe-vertical`, `punch-zoom`, `normalize-audio`) on local video files you specify. It never downloads or installs binaries or packages.
-
 ## Data and Privacy
 
-Pacce Video Suite contains only Markdown instructions, reference guides, and local Python 3 standard-library utilities. It makes **no network requests**, connects to **no external MCP servers or third-party APIs**, stores **no credentials**, and sends **no user data** outside your local Claude session.
+Pacce Video Suite contains exclusively Markdown instructions, reference guides, the plugin manifest JSON, and its PNG icon—with **no executable scripts or binaries**. It makes **no network requests**, connects to **no external MCP servers or third-party APIs**, stores **no credentials**, and sends **no user data** outside your Claude session.
 
 ## Local Testing & Validation
 

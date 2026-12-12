@@ -9,7 +9,7 @@ Use these five end-to-end playbooks when routing a user request in Auto Mode.
 2. **Generate 5 angles or go straight to script** using `vertical-scriptwriter`:
    - Deliver **teleprompter-ready spoken copy first** in 1–3 sentence breath blocks.
    - Build a **0–3s Triple Hook** (spoken hook + physical motion + 3–6 word on-screen text).
-   - Run `estimate_pacing.py` (when terminal access is available) or verify target word count (~125–165 words for dynamic pacing).
+   - Verify target word count (~115–170 words for 40–60s dynamic pacing at 2.83 words/sec).
 3. **Add visual & safe-zone layer** using `procedural-video-director`:
    - Flag punch-zoom timestamps on key emphasis phrases.
    - Apply 9:16 safe-zone margins (`120px` top, `340px` bottom, `100px` right).
@@ -22,8 +22,8 @@ Use these five end-to-end playbooks when routing a user request in Auto Mode.
    - Score candidate segments from 0 to 100 (`references/viral-scoring-rubric.md`).
    - Return top 5–15 segments with exact `IN`/`OUT` timecodes, 0–3s hook rewrite if the original opening is slow, and suggested CTA.
 2. **Adapt for vertical framing** using `procedural-video-director`:
-   - Use `ffmpeg_toolkit.py reframe-vertical` (or equivalent FFmpeg filter) for 16:9 -> 9:16 conversion.
-   - Use `ffmpeg_toolkit.py trim-silence` to tighten dead air (> 0.4–0.5s pauses).
+   - Provide FFmpeg filter commands for 16:9 -> 9:16 vertical blurred-background reframing.
+   - Provide an FFmpeg `silenceremove` command to tighten dead air (> 0.4–0.5s pauses).
    - Recommend dynamic captions inside the center safe zone and a `1.15x–1.25x` punch-zoom on the climax line.
 
 ---

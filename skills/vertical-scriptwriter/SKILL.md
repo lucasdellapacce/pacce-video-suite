@@ -46,12 +46,13 @@ This skill drafts short-form vertical video scripts engineered for spoken delive
 
 ---
 
-## 3. Pacing Validation (Terminal Environments)
+## 3. Pacing Validation (Word-Count Check)
 
-When running in an environment with terminal access (such as Claude Code or local Cowork), check the spoken duration of any drafted script using the bundled standard-library script:
+Always verify spoken duration directly before finalizing any drafted script:
 
-```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/estimate_pacing.py <script_file.txt>
-```
-
-Or pass text via standard input (`--min-sec` and `--max-sec` default to `40` and `60`, and `--json` outputs machine-readable metrics). Stage directions inside `[...]` or `(...)` are automatically stripped before counting spoken words. If the dynamic duration exceeds the user's target window, trim filler words and tighten transitions before delivering the final copy.
+1. Strip bracketed stage directions (`[...]`) and parenthetical notes (`(...)`) mentally from the spoken copy.
+2. Count the remaining spoken words and divide by the target cadence:
+   - **Natural conversational (~140 WPM):** `words / 2.33` seconds
+   - **Dynamic short-form (~170 WPM):** `words / 2.83` seconds
+   - **Fast-cut high energy (~204 WPM):** `words / 3.40` seconds
+3. Compare the dynamic duration against the target window (default **40–60s**, i.e., **115–170 words**). If it runs over, trim filler words and tighten transitions before delivering the final copy, and include the word count and estimated duration in the pacing summary.

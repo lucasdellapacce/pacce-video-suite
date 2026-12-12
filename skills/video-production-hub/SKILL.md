@@ -55,4 +55,4 @@ When the user asks what this suite can do or requests a structured menu, present
 
 1. **Inspect media first when available:** If the user provides a local video file path in a terminal-capable environment (such as Claude Code or local Cowork) and `ffprobe` is available, inspect duration and resolution before prescribing edits.
 2. **Chain steps without friction:** When the goal is a finished video plan, move smoothly from strategy/script to visual direction and post-production commands without forcing repetitive confirmations between obvious stages.
-3. **Respect surface capabilities:** In chat environments without local shell access, deliver complete, ready-to-use tables, scripts, prompts, and copy-paste FFmpeg/Remotion snippets. In terminal-capable sessions, run the included Python 3 standard-library helpers when helpful.
+3. **Respect surface capabilities:** Across claude.ai, Cowork, and Claude Code, deliver complete, ready-to-use tables, spoken scripts, word-count pacing checks, visual prompts, and copy-paste FFmpeg/Remotion snippets.

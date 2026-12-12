@@ -44,18 +44,30 @@ Read `references/cinema-prompt-grammar.md` for standardized lenses, camera moves
 
 ## 4. Local FFmpeg Post-Production
 
-For local editing without external APIs or cloud uploads, provide exact FFmpeg commands or (in terminal-capable environments with `ffmpeg` installed) run the bundled standard-library helper:
+For local editing without external APIs or cloud uploads, provide exact, self-contained FFmpeg/FFprobe commands the user can run on their own machine:
 
-```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/ffmpeg_toolkit.py --help
-```
-
-Supported subcommands (all operate strictly on local files you specify, and never download or install binaries):
-- `probe` — inspect resolution, fps, duration, and audio streams via `ffprobe`.
-- `extract-scenes` — extract scene-change keyframes (`scenes.txt` + `scene_XXX.jpg`) and `.mp3` audio for visual/hook inspection.
-- `trim-silence` — remove dead air using FFmpeg `silenceremove`.
-- `reframe-vertical` — convert 16:9 horizontal video to 1080x1920 9:16 with blurred background fill.
-- `punch-zoom` — apply a timed `1.15x–1.25x` center zoom over an emphasis window.
-- `normalize-audio` — apply EBU R128 loudness normalization (`I=-16:TP=-1.5:LRA=11`).
-
-If `ffmpeg` is not installed on the user's machine, the script prints a clear message and exits cleanly without modifying anything; fall back to copy-paste FFmpeg commands the user can run once installed.
+- **Inspect media metadata (resolution, fps, duration):**
+  ```bash
+  ffprobe -v quiet -print_format json -show_format -show_streams input.mp4
+  ```
+- **Extract audio + scene-change keyframes (0–10s hook inspection):**
+  ```bash
+  ffmpeg -y -i input.mp4 -vn -acodec libmp3lame -q:a 2 audio.mp3
+  ffmpeg -y -i input.mp4 -vf "select='gt(scene,0.3)',metadata=print:file=scenes.txt" -vsync vfr scene_%03d.jpg
+  ```
+- **Trim dead air and silent pauses:**
+  ```bash
+  ffmpeg -y -i input.mp4 -af "silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-30dB" trimmed.mp4
+  ```
+- **Reframe horizontal 16:9 to vertical 9:16 (1080x1920) with blurred background fill:**
+  ```bash
+  ffmpeg -y -i input.mp4 -vf "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,boxblur=20:5[bg];[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" -c:a copy vertical.mp4
+  ```
+- **Timed center punch-zoom (e.g., `1.2x` from `2.0s` to `5.0s`):**
+  ```bash
+  ffmpeg -y -i input.mp4 -vf "crop='if(between(t,2.0,5.0),iw/1.2,iw)':'if(between(t,2.0,5.0),ih/1.2,ih)':(iw-ow)/2:(ih-oh)/2,scale=iw:ih" -c:a copy zoomed.mp4
+  ```
+- **Normalize audio loudness to EBU R128 (`-16 LUFS`):**
+  ```bash
+  ffmpeg -y -i input.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:v copy normalized.mp4
+  ```
