@@ -1,0 +1,11 @@
+{
+  "name": "pacce-video-suite",
+  "displayName": "Pacce Video Suite",
+  "version": "1.0.0",
+  "description": "End-to-end creator video production suite for Claude: raw footage logging and viral clip mining, teleprompter-ready short-form scripts with pacing checks, cinematic AI video prompting, social safe-zones, and local FFmpeg/Remotion workflows.",
+  "author": {
+    "name": "Lucas Pacce",
+    "url": "https://github.com/lucasdellapacce"
+  },
+  "license": "MIT"
+}
