@@ -7,5 +7,17 @@
     "name": "Lucas Pacce",
     "url": "https://github.com/lucasdellapacce"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/lucasdellapacce/pacce-video-suite#readme",
+  "repository": "https://github.com/lucasdellapacce/pacce-video-suite",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "creator",
+    "reels",
+    "tiktok",
+    "youtube",
+    "scriptwriting",
+    "ffmpeg",
+    "remotion"
+  ]
 }
